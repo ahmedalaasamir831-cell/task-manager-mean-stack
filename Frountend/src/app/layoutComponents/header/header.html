@@ -1,0 +1,48 @@
+<header class="app-header">
+
+    <button
+        class="toggle-button"
+        type="button"
+        (click)="onToggleSidebar()"
+        aria-label="Toggle sidebar"
+    >
+
+        <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        >
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+
+    </button>
+
+
+    <div class="header-actions">
+
+        <a
+        routerLink="/main/profile"
+        class="profile-link"
+        >
+        Profile
+        </a>
+
+        <button
+        type="button"
+        class="logout-button"
+        (click)="onLogout()"
+        [disabled]="isLoggingOut"
+        >
+        {{ isLoggingOut ? 'Logging out...' : 'Logout' }}
+        </button>
+
+    </div>
+
+</header>

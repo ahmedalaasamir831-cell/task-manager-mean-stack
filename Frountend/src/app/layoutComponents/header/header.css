@@ -1,0 +1,115 @@
+:host {
+    display: block;
+}
+
+.app-header {
+    min-height: 68px;
+
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 2rem;
+
+    flex-shrink: 0;
+
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Toggle */
+
+.toggle-button {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+
+    background-color: var(--surface-elev);
+
+    color: var(--text-secondary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.toggle-button:hover {
+    background-color: var(--surface-elev-hover);
+    color: var(--text-primary);
+
+    border-color: var(--primary);
+}
+
+/* Actions */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 1.25rem;
+}
+
+/* Profile */
+
+.profile-link {
+    padding: 0.5rem 0.75rem;
+
+    color: var(--text-secondary);
+
+    font-size: 16px;
+
+    text-decoration: none;
+
+    border-radius: var(--border-radius);
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.profile-link:hover {
+    background-color: var(--surface-elev);
+
+    color: var(--text-primary);
+}
+
+/* Logout */
+
+.logout-button {
+    padding: 0.5rem 0.75rem;
+
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+
+    background-color: transparent;
+
+    color: var(--error);
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.logout-button:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+
+    border-color: rgba(239, 68, 68, 0.3);
+
+    color: var(--error);
+}

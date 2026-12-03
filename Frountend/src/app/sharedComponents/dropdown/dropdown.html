@@ -1,0 +1,39 @@
+<div class="dropdown">
+
+    <button
+        class="dropdown-trigger"
+        type="button"
+        (click)="toggleDropdown()"
+    >
+        <span>{{ placeholder }}</span>
+
+        <span
+        class="arrow"
+        [class.open]="isOpen"
+        >
+        ▼
+        </span>
+    </button>
+
+
+    @if (isOpen) {
+
+        <div class="dropdown-menu">
+
+        @for (item of items; track item) {
+
+            <button
+            type="button"
+            class="dropdown-item"
+            (click)="selectItem(item)"
+            >
+            {{ item }}
+            </button>
+
+        }
+
+        </div>
+
+    }
+
+</div>

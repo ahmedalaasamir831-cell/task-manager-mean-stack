@@ -1,0 +1,122 @@
+@if (loading) {
+
+  <div class="state-page">
+    <span>Loading task details...</span>
+  </div>
+
+} @else if (errorMessage && !task) {
+
+  <div class="state-page error">
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="back-button" (click)="goBack()">← Back</button>
+  </div>
+
+} @else if (task) {
+
+  <div class="task-details-page">
+
+    <button type="button" class="back-button" (click)="goBack()">← Back</button>
+
+    @if (errorMessage) {
+      <div class="page-error">{{ errorMessage }}</div>
+    }
+
+    <div class="task-header-card">
+
+      @if (!editing) {
+
+        <div class="task-header-top">
+          <div class="badges-row">
+            <span class="priority-badge" [class.low]="task.priority === 'LOW'" [class.medium]="task.priority === 'MEDIUM'" [class.high]="task.priority === 'HIGH'">
+              {{ task.priority }}
+            </span>
+            <span class="status-badge" [class.done]="task.status === 'DONE'">
+              {{ task.status === 'DONE' ? 'DONE' : 'IN PROGRESS' }}
+            </span>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="ghost-button" (click)="startEdit()">Edit</button>
+            <button type="button" class="ghost-button danger" (click)="deleteTask()">Delete</button>
+          </div>
+        </div>
+
+        <h1 class="task-title">{{ task.title }}</h1>
+
+        @if (task.description) {
+          <p class="task-description">{{ task.description }}</p>
+        }
+
+        <div class="task-meta">
+          <span class="meta-item">👤 Assigned to: <strong>{{ getAssigneeName() }}</strong></span>
+          <span class="meta-item">✍️ Created by: <strong>{{ getCreatorName() }}</strong></span>
+          @if (task.dueDate) {
+            <span class="meta-item">Due {{ task.dueDate | date:'MMM d, y' }}</span>
+          }
+          <span class="meta-item">Created {{ task.createdAt | date:'MMM d, y' }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="status-toggle"
+          [class.done]="task.status === 'DONE'"
+          [disabled]="updatingStatus"
+          (click)="toggleStatus()"
+        >
+          {{ task.status === 'DONE' ? '✓ Completed — Click to Reopen' : 'Mark as Complete' }}
+        </button>
+
+      } @else {
+
+        <div class="edit-form">
+
+          @if (saveError) {
+            <div class="page-error">{{ saveError }}</div>
+          }
+
+          <div class="form-row">
+            <label>Task Title</label>
+            <input type="text" [(ngModel)]="editTitle" placeholder="Task title..." />
+          </div>
+
+          <div class="form-row">
+            <label>Description</label>
+            <textarea rows="3" [(ngModel)]="editDescription" placeholder="Task description..."></textarea>
+          </div>
+
+          <div class="form-row-group">
+            <div class="form-row">
+              <label>Priority</label>
+              <select [(ngModel)]="editPriority">
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HIGH">High</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label>Due Date</label>
+              <input type="date" [(ngModel)]="editDueDate" />
+            </div>
+          </div>
+
+          <div class="edit-actions">
+            <button type="button" class="ghost-button" (click)="cancelEdit()" [disabled]="saving">Cancel</button>
+            <button type="button" class="submit-button" (click)="saveEdit()" [disabled]="saving || !editTitle.trim()">
+              {{ saving ? 'Saving...' : 'Save Changes' }}
+            </button>
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+    <div class="comments-wrapper">
+      <app-comments-list [taskId]="task._id"></app-comments-list>
+    </div>
+
+  </div>
+
+}

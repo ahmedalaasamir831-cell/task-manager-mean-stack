@@ -1,0 +1,19 @@
+<div class="app-layout">
+
+    <app-sidebar
+        [isCollapsed]="isSidebarCollapsed"
+    ></app-sidebar>
+
+    <main class="main-content">
+
+        <app-header
+        (toggleSidebar)="toggleSidebar()"
+        ></app-header>
+
+        <section class="page-content">
+            <router-outlet></router-outlet>
+        </section>
+
+    </main>
+
+</div>

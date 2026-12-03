@@ -1,0 +1,271 @@
+.task-list-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 30px 60px;
+  box-sizing: border-box;
+  color: #f5f5f5;
+}
+
+.back-button {
+  border: none;
+  background: transparent;
+  color: #a8a8a8;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 35px;
+  transition: color 0.2s ease;
+}
+
+.back-button:hover {
+  color: #ffffff;
+}
+
+.task-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.task-list-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.create-toggle-button {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #3a3a3a;
+  background: #1d1d1d;
+  color: #ffffff;
+  transition: 0.2s ease;
+}
+
+.create-toggle-button:hover {
+  background: #292929;
+  border-color: #4a4a4a;
+}
+
+/* Create form */
+
+.create-task-card {
+  background: #171717;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #e88989;
+  border: 1px solid #472727;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-row label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #999999;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  background: #0d0e12;
+  border: 1px solid #292929;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #ffffff;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.hint {
+  font-size: 12px;
+  color: #888888;
+}
+
+.submit-button {
+  align-self: flex-start;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.submit-button:disabled {
+  background: #292929;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+/* States */
+
+.state-message {
+  color: #999999;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.state-message.error {
+  color: #e88989;
+}
+
+/* Task grid */
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.task-card {
+  background: #171717;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 18px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.task-card:hover {
+  border-color: #4a4a4a;
+  transform: translateY(-2px);
+}
+
+.task-card-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.priority-badge,
+.status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.priority-badge.low {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.priority-badge.medium {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.priority-badge.high {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.status-badge {
+  background: #262626;
+  color: #999999;
+}
+
+.status-badge.done {
+  background: rgba(37, 99, 235, 0.15);
+  color: #60a5fa;
+}
+
+.task-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.task-card p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #999999;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.due-date {
+  font-size: 12px;
+  color: #888888;
+}
+
+.task-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #242424;
+}
+
+.assignee-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avatar-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.assignee-name {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}

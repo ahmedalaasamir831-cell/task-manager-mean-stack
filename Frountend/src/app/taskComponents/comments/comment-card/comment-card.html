@@ -1,0 +1,56 @@
+<article class="comment-card">
+
+  <div class="comment-avatar">
+    {{ authorInitial }}
+  </div>
+
+  <div class="comment-body">
+
+    <div class="comment-header">
+      <span class="comment-author">{{ author?.name || 'Unknown user' }}</span>
+      <span class="comment-date">{{ comment.createdAt | date:'MMM d, y, h:mm a' }}</span>
+      @if (comment.updatedAt !== comment.createdAt) {
+        <span class="comment-edited">(edited)</span>
+      }
+    </div>
+
+    @if (editing) {
+
+      <app-comment-form
+        mode="edit"
+        [initialContent]="comment.content"
+        [submitting]="saving"
+        (submitted)="saveEdit($event)"
+        (cancelled)="cancelEdit()"
+      ></app-comment-form>
+
+    } @else {
+
+      <p class="comment-content">{{ comment.content }}</p>
+
+      @if (isOwner) {
+
+        @if (confirmingDelete) {
+
+          <div class="comment-delete-confirm">
+            <span>Delete this comment?</span>
+            <button type="button" class="confirm-delete-button" (click)="confirmDelete()">Delete</button>
+            <button type="button" class="cancel-link" (click)="cancelDelete()">Cancel</button>
+          </div>
+
+        } @else {
+
+          <div class="comment-actions">
+            <button type="button" class="action-link" (click)="startEdit()">Edit</button>
+            <button type="button" class="action-link danger" (click)="askDelete()">Delete</button>
+          </div>
+
+        }
+
+      }
+
+    }
+
+  </div>
+
+</article>

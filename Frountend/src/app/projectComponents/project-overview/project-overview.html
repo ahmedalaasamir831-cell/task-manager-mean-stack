@@ -1,0 +1,182 @@
+@if (loading) {
+  <div class="loading">
+    Loading project...
+  </div>
+} @else if (errorMessage) {
+  <div class="error-state">
+    <h2>Something went wrong</h2>
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="back-button" (click)="goBack()">
+      ← Back to Projects
+    </button>
+  </div>
+} @else if (project) {
+  <div class="project-overview">
+    <button type="button" class="back-button" (click)="goBack()">
+      ← Back to Projects
+    </button>
+
+    <section class="project-header">
+      <div>
+        <span class="project-label">PROJECT</span>
+        <h1>{{ project.name }}</h1>
+        <p>{{ project.description }}</p>
+      </div>
+
+      <div class="project-actions">
+        <button type="button" class="edit-button" (click)="editProject()">
+          Edit Project
+        </button>
+        <button type="button" class="delete-button" (click)="deleteProject()">
+          Delete
+        </button>
+      </div>
+    </section>
+
+    <section class="project-info">
+      <div class="info-card">
+        <span class="info-label">Members</span>
+        <strong>{{ members.length }} Member{{ members.length === 1 ? '' : 's' }}</strong>
+      </div>
+
+      <div class="info-card">
+        <span class="info-label">Created</span>
+        <strong>{{ project.createdAt | date:'MMM d, yyyy' }}</strong>
+      </div>
+
+      <div class="info-card">
+        <span class="info-label">Last Updated</span>
+        <strong>{{ project.updatedAt | date:'MMM d, yyyy' }}</strong>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="tab-navigation">
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab === 'tasks'"
+        (click)="setActiveTab('tasks')"
+      >
+        Tasks
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab === 'members'"
+        (click)="setActiveTab('members')"
+      >
+        Members ({{ members.length }})
+      </button>
+    </div>
+
+    <!-- Tasks Tab -->
+    @if (activeTab === 'tasks') {
+      <div class="tab-content">
+        <app-task-list [projectId]="projectId" [showBackButton]="false" />
+      </div>
+    }
+
+    <!-- Members Tab -->
+    @if (activeTab === 'members') {
+      <div class="tab-content">
+        <div class="members-header">
+          <div>
+            <h2>Project Members</h2>
+            <p>People collaborating on this project</p>
+          </div>
+          <button type="button" class="create-button" (click)="openAddMemberModal()">
+            + Add Member
+          </button>
+        </div>
+
+        @if (members.length === 0) {
+          <div class="empty-state">
+            <p>No members added yet.</p>
+            <span>Click "+ Add Member" to invite collaborators to this project.</span>
+          </div>
+        } @else {
+          <div class="members-grid">
+            @for (member of members; track member._id) {
+              <div class="member-card">
+                <div class="member-info">
+                  <div class="member-avatar">
+                    {{ memberName(member).charAt(0).toUpperCase() }}
+                  </div>
+                  <div>
+                    <h3 class="member-name">{{ memberName(member) }}</h3>
+                    <p class="member-email">{{ memberEmail(member) }}</p>
+                  </div>
+                </div>
+                <div class="member-actions">
+                  <span class="role-badge" [class]="'role-' + member.role.toLowerCase()">
+                    {{ member.role }}
+                  </span>
+
+                  @if (isProjectOwner) {
+                    @if (member.role.toUpperCase() === 'MEMBER') {
+                      <button
+                        type="button"
+                        class="role-btn promote-btn"
+                        [disabled]="updatingRoleUserId === memberUserId(member)"
+                        (click)="changeMemberRole(member, 'ADMIN')"
+                      >
+                        Make Admin
+                      </button>
+                    } @else if (member.role.toUpperCase() === 'ADMIN') {
+                      <button
+                        type="button"
+                        class="role-btn demote-btn"
+                        [disabled]="updatingRoleUserId === memberUserId(member)"
+                        (click)="changeMemberRole(member, 'MEMBER')"
+                      >
+                        Make Member
+                      </button>
+                    }
+                  }
+
+                  <button type="button" class="remove-member-btn" (click)="removeMember(member)">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Add Member Modal -->
+    @if (showAddMemberModal) {
+      <div class="modal-overlay" (click)="closeAddMemberModal()">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h3>Add Member to Project</h3>
+            <button type="button" class="close-btn" (click)="closeAddMemberModal()">&times;</button>
+          </div>
+          <div class="modal-body">
+            @if (memberError) {
+              <div class="form-error">{{ memberError }}</div>
+            }
+            <div class="form-group">
+              <label>User Email</label>
+              <input
+                type="email"
+                class="form-control"
+                [(ngModel)]="newMemberEmail"
+                placeholder="Enter member email address (e.g. user@example.com)"
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="cancel-btn" (click)="closeAddMemberModal()">Cancel</button>
+            <button type="button" class="submit-btn" [disabled]="addingMember || !newMemberEmail.trim()" (click)="submitAddMember()">
+              {{ addingMember ? 'Adding...' : 'Add Member' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+}

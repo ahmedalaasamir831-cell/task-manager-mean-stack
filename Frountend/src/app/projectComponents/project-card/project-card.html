@@ -1,0 +1,55 @@
+<article class="project-card" (click)="openProject()">
+
+  <div class="project-card-header">
+    <div class="project-title-section">
+      <span class="project-label">PROJECT</span>
+      <h2 class="project-name">{{ project.name }}</h2>
+    </div>
+
+    <div class="menu-container" (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="menu-button"
+        (click)="toggleMenu()"
+        aria-label="Project actions"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="1.5"></circle>
+          <circle cx="12" cy="5" r="1.5"></circle>
+          <circle cx="12" cy="19" r="1.5"></circle>
+        </svg>
+      </button>
+
+      @if (showMenu) {
+        <div class="project-menu">
+          <button type="button" (click)="editProject()">
+            ✎ Edit
+          </button>
+          <button type="button" class="delete-option" (click)="deleteProject()">
+            ⌫ Delete
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  <p class="project-description">
+    {{ project.description || 'No description provided.' }}
+  </p>
+
+  <div class="project-card-footer">
+    <span class="project-date">
+      Created {{ project.createdAt | date:'MMM d, yyyy' }}
+    </span>
+
+    <button
+      type="button"
+      class="open-button"
+      (click)="openProject(); $event.stopPropagation()"
+    >
+      Open Project
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+</article>

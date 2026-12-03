@@ -1,0 +1,19 @@
+<button
+    class="app-button"
+    [type]="type"
+    [class.primary]="variant === 'primary'"
+    [class.secondary]="variant === 'secondary'"
+    [class.ghost]="variant === 'ghost'"
+    [class.danger]="variant === 'danger'"
+    [disabled]="disabled || loading"
+    >
+
+    @if (loading) {
+        <span class="spinner"></span>
+    } @else {
+        <span class="button-content">
+        <ng-content></ng-content>
+        </span>
+    }
+
+</button>

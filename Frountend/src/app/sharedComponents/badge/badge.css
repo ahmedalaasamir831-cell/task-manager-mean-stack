@@ -1,0 +1,61 @@
+:host {
+  display: inline-flex;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 28px;
+  padding: 4px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+/* Default */
+
+.badge {
+  background: var(--surface-elev);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+/* Primary */
+
+.badge.primary {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+/* Success */
+
+.badge.success {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--success);
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+/* Warning */
+
+.badge.warning {
+  background: rgba(234, 179, 8, 0.12);
+  color: var(--warning);
+  border-color: rgba(234, 179, 8, 0.25);
+}
+
+/* Error */
+
+.badge.error {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--error);
+  border-color: rgba(239, 68, 68, 0.25);
+}

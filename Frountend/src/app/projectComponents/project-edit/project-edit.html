@@ -1,0 +1,98 @@
+<div class="project-edit">
+
+  <button
+    type="button"
+    class="back-button"
+    (click)="cancel()"
+  >
+    <span>←</span>
+    Back to Projects
+  </button>
+
+
+  <div class="edit-header">
+
+    <span class="project-label">
+      PROJECT SETTINGS
+    </span>
+
+    <h1>Edit Project</h1>
+
+    <p>
+      Update your project information and keep your workspace organized.
+    </p>
+
+  </div>
+
+
+  <div class="edit-card">
+
+    <form
+      class="edit-form"
+      (ngSubmit)="saveProject()"
+    >
+
+      <div class="form-group">
+
+        <label for="name">
+          Project Name
+        </label>
+
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="project.name"
+          placeholder="Enter project name"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="description">
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          name="description"
+          rows="6"
+          [(ngModel)]="project.description"
+          placeholder="Describe what this project is about..."
+        ></textarea>
+
+        <span class="field-hint">
+          Give your team a short description of the project's purpose.
+        </span>
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-button"
+        >
+          Save Changes
+          <span>→</span>
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

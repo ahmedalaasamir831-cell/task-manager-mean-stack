@@ -1,0 +1,35 @@
+<div class="comment-form">
+
+  <textarea
+    class="comment-textarea"
+    [(ngModel)]="content"
+    [placeholder]="mode === 'edit' ? 'Edit your comment...' : 'Write a comment...'"
+    rows="3"
+    maxlength="3000"
+  ></textarea>
+
+  <div class="comment-form-actions">
+
+    @if (mode === 'edit') {
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="cancel()"
+        [disabled]="submitting"
+      >
+        Cancel
+      </button>
+    }
+
+    <button
+      type="button"
+      class="submit-button"
+      (click)="submit()"
+      [disabled]="submitting || !content.trim()"
+    >
+      {{ mode === 'edit' ? 'Save' : 'Comment' }}
+    </button>
+
+  </div>
+
+</div>

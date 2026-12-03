@@ -1,0 +1,108 @@
+.app-button {
+    min-width: 92px;
+    height: 40px;
+
+    padding: 0 1rem;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.1s ease;
+
+    user-select: none;
+}
+
+.app-button.primary {
+    background-color: var(--primary);
+    color: var(--text-primary);
+}
+
+.app-button.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.app-button.primary:active {
+    transform: translateY(1px);
+}
+
+.app-button.secondary {
+    background-color: var(--surface-elev);
+    color: var(--text-primary);
+
+    border-color: var(--border);
+}
+
+.app-button.secondary:hover {
+    background-color: var(--surface);
+    border-color: var(--text-secondary);
+}
+
+.app-button.secondary:active {
+    transform: translateY(1px);
+}
+
+.app-button.ghost {
+    background-color: transparent;
+    color: var(--text-secondary);
+}
+
+.app-button.ghost:hover {
+    background-color: var(--surface-elev);
+    color: var(--text-primary);
+}
+
+.app-button.ghost:active {
+    transform: translateY(1px);
+}
+
+.app-button.danger {
+    background-color: var(--error);
+    color: var(--text-primary);
+}
+
+.app-button.danger:hover {
+    background-color: #ff5b5d;
+}
+
+.app-button.danger:active {
+    transform: translateY(1px);
+}
+
+.app-button:disabled {
+    cursor: not-allowed;
+    transform: none;
+
+    opacity: 0.45;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: currentColor;
+
+    border-radius: 50%;
+
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

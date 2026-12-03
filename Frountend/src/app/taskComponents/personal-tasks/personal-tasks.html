@@ -1,0 +1,144 @@
+<div class="personal-tasks-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Personal Tasks</h1>
+      <p class="page-subtitle">Tasks that belong only to you.</p>
+    </div>
+    <app-button variant="primary" type="button" (click)="openCreateModal()">
+      + Create Task
+    </app-button>
+  </div>
+
+  <!-- Filters Card -->
+  <app-card variant="default" class="filter-card">
+    <div class="filters-row">
+      <span class="filter-label">Filter:</span>
+      <select class="form-control" [ngModel]="filterStatus()" (ngModelChange)="filterStatus.set($event)">
+        <option value="ALL">All Status</option>
+        <option value="NOT_DONE">Not Done</option>
+        <option value="DONE">Done</option>
+      </select>
+
+      <select class="form-control" [ngModel]="filterPriority()" (ngModelChange)="filterPriority.set($event)">
+        <option value="ALL">All Priorities</option>
+        <option value="HIGH">High</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="LOW">Low</option>
+      </select>
+    </div>
+  </app-card>
+
+  <!-- Tasks List -->
+  @if (loading()) {
+    <div class="state-message">Loading personal tasks...</div>
+  } @else if (errorMessage()) {
+    <div class="state-message error">{{ errorMessage() }}</div>
+  } @else if (filteredTasks().length === 0) {
+    <div class="empty-state-card">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polyline points="9 11 12 14 22 4"/>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </svg>
+      <h3>No personal tasks found</h3>
+      <p>Create a new personal task to get started.</p>
+      <app-button variant="secondary" type="button" (click)="openCreateModal()">+ Create Task</app-button>
+    </div>
+  } @else {
+    <div class="tasks-list">
+      @for (task of filteredTasks(); track task._id) {
+        <app-card variant="elevated" class="task-card" (click)="openTaskDetails(task._id)">
+          <div class="task-row">
+
+            <div class="task-main">
+              <div class="task-title-row">
+                <h3 class="task-title" [class.done]="task.status === 'DONE'">
+                  {{ task.title }}
+                </h3>
+                <app-badge [variant]="task.status === 'DONE' ? 'success' : 'default'">
+                  {{ task.status === 'DONE' ? 'Done' : 'Not done' }}
+                </app-badge>
+              </div>
+
+              @if (task.description) {
+                <p class="task-desc">{{ task.description }}</p>
+              }
+
+              <div class="task-meta">
+                <span>Priority: <strong [class]="'priority-' + task.priority.toLowerCase()">{{ task.priority }}</strong></span>
+                <span class="meta-dot">·</span>
+                <span>Due: {{ formatDate(task.dueDate) }}</span>
+              </div>
+            </div>
+
+            <div class="task-actions" (click)="$event.stopPropagation()">
+              <app-button variant="secondary" type="button" (click)="toggleStatus(task, $event)">
+                {{ task.status === 'DONE' ? 'Mark Not Done' : 'Mark Done' }}
+              </app-button>
+              <!-- <app-button variant="ghost" type="button" (click)="openTaskDetails(task._id)">
+                Details
+              </app-button> -->
+              <app-button variant="ghost" type="button" class="btn-danger-ghost" (click)="deleteTask(task, $event)">
+                Delete
+              </app-button>
+            </div>
+
+          </div>
+        </app-card>
+      }
+    </div>
+  }
+
+  <!-- Create Task Modal -->
+  @if (showCreateModal()) {
+    <div class="modal-overlay" (click)="closeCreateModal()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Create Personal Task</h3>
+          <button type="button" class="close-btn" (click)="closeCreateModal()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          @if (createError()) {
+            <div class="form-error">{{ createError() }}</div>
+          }
+
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" [(ngModel)]="newTitle" placeholder="Task title" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="3" [(ngModel)]="newDescription" placeholder="Task description..."></textarea>
+          </div>
+
+          <div class="form-row-group">
+            <div class="form-group flex-1">
+              <label class="form-label">Priority</label>
+              <select class="form-control" [(ngModel)]="newPriority">
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HIGH">High</option>
+              </select>
+            </div>
+
+            <div class="form-group flex-1">
+              <label class="form-label">Due Date</label>
+              <input type="date" class="form-control" [(ngModel)]="newDueDate" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <app-button variant="ghost" type="button" (click)="closeCreateModal()">Cancel</app-button>
+          <app-button variant="primary" type="button" [disabled]="creating() || !newTitle.trim()" (click)="submitCreate()">
+            {{ creating() ? 'Saving...' : 'Save Task' }}
+          </app-button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

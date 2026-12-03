@@ -1,0 +1,121 @@
+/* ========================================================
+   404 Not Found Page
+   ======================================================== */
+
+:host {
+  display: block;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+}
+
+.notfound-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 48px;
+  padding: 40px;
+  text-align: center;
+
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Illustration ────────────────────────────────────────── */
+
+.illustration-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(129, 140, 248, 0.2) 0%,
+    rgba(37, 99, 235, 0.1) 40%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.8; }
+  50%       { transform: scale(1.15); opacity: 1;   }
+}
+
+.notfound-img {
+  width: 320px;
+  max-width: 80vw;
+  position: relative;
+  z-index: 1;
+  animation: floatAstronaut 6s ease-in-out infinite;
+}
+
+@keyframes floatAstronaut {
+  0%, 100% { transform: translateY(0)     rotate(-1deg); }
+  33%       { transform: translateY(-16px) rotate(1deg);  }
+  66%       { transform: translateY(-8px)  rotate(-0.5deg); }
+}
+
+/* ── Content ─────────────────────────────────────────────── */
+
+.notfound-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.error-code {
+  font-size: 96px;
+  font-weight: 900;
+  letter-spacing: -4px;
+  line-height: 1;
+
+  background: linear-gradient(135deg, #60a5fa 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.notfound-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.notfound-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.notfound-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.motivational {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}

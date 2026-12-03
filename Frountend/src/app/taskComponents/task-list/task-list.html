@@ -1,0 +1,123 @@
+<div class="task-list-page">
+
+  @if (showBackButton) {
+    <button type="button" class="back-button" (click)="goBack()">← Back to project</button>
+  }
+
+  <div class="task-list-header">
+    <h1>Tasks</h1>
+    <button type="button" class="create-toggle-button" (click)="toggleCreateForm()">
+      {{ showCreateForm ? 'Cancel' : '+ New task' }}
+    </button>
+  </div>
+
+  @if (showCreateForm) {
+
+    <div class="create-task-card">
+
+      @if (createError) {
+        <div class="form-error">{{ createError }}</div>
+      }
+
+      <div class="form-row">
+        <label>Title</label>
+        <input type="text" [(ngModel)]="newTitle" placeholder="Task title" />
+      </div>
+
+      <div class="form-row">
+        <label>Description</label>
+        <textarea rows="2" [(ngModel)]="newDescription" placeholder="Optional description"></textarea>
+      </div>
+
+      <div class="form-row-group">
+
+        <div class="form-row">
+          <label>Priority</label>
+          <select [(ngModel)]="newPriority">
+            <option value="LOW">Low</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HIGH">High</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Due date</label>
+          <input type="date" [(ngModel)]="newDueDate" />
+        </div>
+
+      </div>
+
+      <div class="form-row">
+        <label>Assignee</label>
+        <select [(ngModel)]="newAssigneeId">
+          <option value="" disabled selected>Choose a project member</option>
+          @for (member of members; track member._id) {
+            <option [value]="memberId(member)">{{ memberName(member) }}</option>
+          }
+        </select>
+        @if (members.length === 0) {
+          <span class="hint">No members in this project yet — add one before creating tasks.</span>
+        }
+      </div>
+
+      <button type="button" class="submit-button" [disabled]="creating || !newTitle.trim()" (click)="submitCreate()">
+        {{ creating ? 'Creating...' : 'Create task' }}
+      </button>
+
+    </div>
+
+  }
+
+  @if (loading) {
+
+    <div class="state-message">Loading tasks...</div>
+
+  } @else if (errorMessage) {
+
+    <div class="state-message error">{{ errorMessage }}</div>
+
+  } @else if (tasks.length === 0) {
+
+    <div class="state-message">No tasks yet in this project.</div>
+
+  } @else {
+
+    <div class="task-grid">
+      @for (task of tasks; track task._id) {
+
+        <article class="task-card" (click)="openTask(task)">
+
+          <div class="task-card-top">
+            <span class="priority-badge" [class.low]="task.priority === 'LOW'" [class.medium]="task.priority === 'MEDIUM'" [class.high]="task.priority === 'HIGH'">
+              {{ task.priority }}
+            </span>
+            <span class="status-badge" [class.done]="task.status === 'DONE'">
+              {{ task.status === 'DONE' ? 'Done' : 'In progress' }}
+            </span>
+          </div>
+
+          <h3>{{ task.title }}</h3>
+
+          @if (task.description) {
+            <p>{{ task.description }}</p>
+          }
+
+          <div class="task-card-footer">
+            <div class="assignee-badge">
+              <span class="avatar-sm">{{ assigneeName(task).charAt(0).toUpperCase() }}</span>
+              <span class="assignee-name">{{ assigneeName(task) }}</span>
+            </div>
+
+            @if (task.dueDate) {
+              <span class="due-date">Due {{ task.dueDate | date:'MMM d, y' }}</span>
+            }
+          </div>
+
+        </article>
+
+      }
+    </div>
+
+  }
+
+</div>

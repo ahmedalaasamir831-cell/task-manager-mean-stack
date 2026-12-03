@@ -1,0 +1,13 @@
+<div class="app-input-wrapper">
+  @if (label) {
+    <label class="app-input-label">{{ label }}</label>
+  }
+  <input
+    class="app-input"
+    [type]="type"
+    [placeholder]="placeholder"
+    [(ngModel)]="value"
+    (ngModelChange)="onInput($event)"
+    [disabled]="disabled"
+  />
+</div>

@@ -1,0 +1,46 @@
+<section class="comments-section">
+
+  <h3 class="comments-title">
+    Comments
+    @if (!loading) {
+      <span class="comments-count">({{ comments.length }})</span>
+    }
+  </h3>
+
+  @if (errorMessage) {
+    <div class="comments-error">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+
+    <div class="comments-loading">Loading comments...</div>
+
+  } @else {
+
+    @if (comments.length === 0) {
+      <p class="comments-empty">No comments yet — be the first to write one.</p>
+    }
+
+    <div class="comments-list">
+      @for (comment of comments; track comment._id) {
+        <app-comment-card
+          [comment]="comment"
+          [currentUserId]="currentUserId"
+          [saving]="savingCommentId === comment._id"
+          (edited)="editComment($event)"
+          (deleted)="deleteComment($event)"
+        ></app-comment-card>
+      }
+    </div>
+
+  }
+
+  <div class="comments-new">
+    <app-comment-form
+      mode="create"
+      [submitting]="posting"
+      (submitted)="addComment($event)"
+    ></app-comment-form>
+  </div>
+
+</section>
